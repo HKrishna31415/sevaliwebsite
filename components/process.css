@@ -1,0 +1,65 @@
+.solutions-intro {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#eff3ef;
+  padding-block:36px;
+}
+.solutions-intro p{max-width:490px;font-size:21px}
+.floating-lens{
+  display:block;
+  width: min(42%,490px);
+  aspect-ratio:1.53;
+  padding:6px;
+  background:linear-gradient(130deg,#ffda70,#cda23a 30%,#27745e 80%);
+  border-radius:60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation:float-lens 9s ease-in-out infinite;
+}
+.floating-lens img{width:100%;height:100%;object-fit:cover;object-position:85% center;border-radius:inherit}
+@keyframes float-lens{
+  50%{border-radius:32% 68% 57% 43% / 47% 67% 33% 53%;transform:translateY(-10px)}
+}
+.process{padding-block:36px 48px}
+.process-tabs,.transport{display:flex;align-items:center;gap:20px}
+.process-tabs{margin-bottom:28px;border-bottom:1px solid #cadbd6}
+.process-tabs button{min-height:52px;color:#445c58;border-bottom:3px solid transparent;font-size:21px}
+.process-tabs [aria-pressed=true]{color:#006455;border-color:currentColor}
+.process-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:center;gap:6%}
+.process-view{min-width:0}
+.process-inline{min-width:0}
+.diagram{overflow:auto;aspect-ratio:1.89;background:white}
+.diagram svg{width:100%;height:auto;aspect-ratio:1.89}
+.diagram.zoom{aspect-ratio:1.45}
+.diagram.zoom svg{width:175%;min-width:1020px;max-width:none}
+.process-step{min-height:230px}
+.process-step h2{font-size:36px}
+.transport{gap:8px;margin-top:10px}
+.transport button{display:grid;place-items:center;width:44px;height:44px}
+.transport input{flex:1;min-width:0;accent-color:#006455;height:44px;cursor:pointer}
+.recovery-diagram text{text-anchor:middle}
+.recovery-diagram__label,.recovery-diagram__unit-label,.recovery-diagram__small,.recovery-diagram__inside-label{
+  fill:#103833;font-size:23px;font-weight:500;
+}
+.recovery-diagram__inside-label{font-size:13px;fill:white}
+.recovery-diagram__stored-label{font-size:23px;fill:white}
+.recovery-diagram__label.recovery-diagram__fuel-label{fill:#895600}
+.recovery-diagram__vapor-label{fill:#006455}
+.recovery-diagram__small{font-size:18px}
+@media(max-width:960px){
+  .process-layout{grid-template-columns:1fr;gap:18px}
+  .process-step{min-height:148px}
+  .process-step h2{font-size:28px}
+  .solutions-intro p{font-size:17px}
+  .solutions-intro>div{max-width:52%}
+}
+@media(max-width:600px){
+  .solutions-intro{position:relative;display:block}
+  .solutions-intro>div{max-width:none}
+  .solutions-intro p{max-width:58%}
+  .floating-lens{position:absolute;right:3%;top:24%;width:37%;aspect-ratio:1}
+  .process-tabs{gap:16px;margin-bottom:18px}
+  .process-tabs button{font-size:15px}
+  .process{padding-block:18px 32px}
+  .process-step{min-height:165px}
+}
+@media(prefers-reduced-motion:reduce){.floating-lens{animation:none}}

@@ -3,12 +3,10 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import App from './App';
 import HomePage from './components/pages/HomePage';
 import AboutPage from './components/pages/AboutPage';
-import SolutionsPage from './components/pages/SolutionsPage';
 import EnvironmentalBalancePage from './components/pages/EnvironmentalBalancePage';
 import FireSafetyPage from './components/pages/FireSafetyPage';
 import IndustriesPage from './components/pages/IndustriesPage';
 import ResourcesPage from './components/pages/ResourcesPage';
-import HowItWorksPage from './components/pages/HowItWorksPage';
 import ProjectsPage from './components/pages/ProjectsPage';
 import MaintenancePage from './components/pages/MaintenancePage';
 import FaqPage from './components/pages/FaqPage';
@@ -32,7 +30,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'solutions',
-        element: <SolutionsPage />,
+        lazy: async () => ({ Component: (await import('./components/pages/SolutionsPage')).default }),
       },
       {
         path: 'environmental-balance',
@@ -52,7 +50,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'how-it-works',
-        element: <HowItWorksPage />,
+        lazy: async () => ({ Component: (await import('./components/pages/HowItWorksPage')).default }),
       },
       {
         path: 'projects',
