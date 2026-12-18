@@ -31,11 +31,7 @@ const MaintenancePage: React.FC = () => {
 
   return (
     <div className="sevali-page">
-      <PageHero
-        label="System Care"
-        title="Maintenance guidance for environmental and efficiency systems."
-        subtitle="This guide keeps VRU care while adding OWS, environmental balance, and fire-safety operating rhythms for broader site programs."
-        backgroundImageUrl="/sevaliOEMfactory.jpeg"
+      <PageHero title="System maintenance" subtitle="Prepare equipment records, operating history and recent changes for your service visit." image="/sevaliOEMfactory.jpeg"
       />
 
       <section className="sevali-section">

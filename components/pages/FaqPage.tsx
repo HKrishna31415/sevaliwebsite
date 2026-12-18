@@ -91,11 +91,7 @@ const FaqPage: React.FC = () => {
 
   return (
     <div className="sevali-page">
-      <PageHero
-        label="FAQ"
-        title="Questions about Sevali’s environmental technology platform."
-        subtitle="Clear answers on Sevali’s move from VRU-only messaging to a broader environmental, optimization, and efficiency platform."
-        backgroundImageUrl="/miami-ebd-soil-placement.jpg"
+      <PageHero title="Frequently asked questions" subtitle="Field trials, equipment and service."
       />
 
       <section className="sevali-section">

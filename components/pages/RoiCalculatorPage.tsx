@@ -127,11 +127,7 @@ const RoiCalculatorPage: React.FC = () => {
 
   return (
     <>
-      <PageHero
-        label="VRU ROI Tool"
-        title="Estimate the recovered value of vapor loss."
-        subtitle="This calculator stays focused on vapor recovery because VRU has the clearest direct fuel-recovery math. It is one tool inside Sevali’s broader environmental, optimization, and efficiency platform."
-        backgroundImageUrl="https://images.unsplash.com/photo-1640653799824-a7457551c9c0?q=80&w=1920&auto=format&fit=crop"
+      <PageHero title="Vapor recovery calculator" subtitle="Use your site throughput and fuel price to estimate the value of recovered gasoline."
       />
 
       <section className="sevali-section bg-gray-50">

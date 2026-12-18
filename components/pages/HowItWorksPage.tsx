@@ -32,10 +32,7 @@ const HowItWorksPage: React.FC = () => {
 
     return (
         <>
-            <PageHero
-                title="How It Works"
-                subtitle="Our vapor recovery units follow a simple yet highly effective process to capture, process, and recover valuable product."
-                backgroundImageUrl="https://images.unsplash.com/photo-1454779132693-e5cd0a216ed3?q=80&w=1920&auto=format&fit=crop"
+            <PageHero title="Vapor recovery" subtitle="A vapor recovery unit captures gasoline vapors that would otherwise escape from storage tanks." image="/proj_3.png"
             />
 
             <section className="py-24 bg-gray-50">

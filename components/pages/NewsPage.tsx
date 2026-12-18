@@ -50,11 +50,7 @@ const posts = [
 
 const NewsPage: React.FC = () => (
   <div className="sevali-page">
-    <PageHero
-      label="News"
-      title="Partnerships, project milestones, and climate conversations."
-      subtitle="Sevali’s updates show the company growing from VRU deployment into a wider environmental, optimization, and efficiency platform."
-      backgroundImageUrl="/sevaliGET.jpg"
+    <PageHero title="News & partnerships" subtitle="Conferences, agreements and international cooperation."
     />
     <section className="sevali-section">
       <div className="sevali-container grid gap-6 md:grid-cols-2 lg:grid-cols-3">

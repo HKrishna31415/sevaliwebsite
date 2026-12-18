@@ -53,11 +53,7 @@ const ProjectsPage: React.FC = () => {
 
   return (
     <div className="sevali-page">
-      <PageHero
-        label="Projects"
-        title="Proof across field deployments, partnerships, testing, and climate forums."
-        subtitle="Sevali’s project story combines measurable vapor recovery, EBD field placement, regional partnerships, certification culture, and participation in energy-transition conversations."
-        backgroundImageUrl="/koreastation2.webp"
+      <PageHero title="Field projects" subtitle="Installation records, test programs and measured recovery."
       />
 
       <section className="sevali-section">

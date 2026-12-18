@@ -5,11 +5,7 @@ import { contactInfo, proofPoints, solutionGroups, supportingServices } from '..
 
 const AboutPage: React.FC = () => (
   <div className="sevali-page">
-    <PageHero
-      label="About Sevali"
-      title="Integrated solutions for water, energy, environment, and industry."
-      subtitle="Sevali Energy delivers environmental technologies, optimization solutions, and efficiency programs for organizations working across Oil & Gas, agriculture, water, industry, remediation, and proven fuel-site applications."
-      backgroundImageUrl="/sevaliCOP29.jpeg"
+    <PageHero title="About Sevali Energy" subtitle="Based in Baku, we connect operators with environmental technologies for soil, water, air and fuel systems." image="/sevaliCOP29.jpeg"
     />
 
     <section className="sevali-section">

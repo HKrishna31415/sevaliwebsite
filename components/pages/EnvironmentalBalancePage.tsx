@@ -186,11 +186,7 @@ const miamiTestPoints = [
 
 const EnvironmentalBalancePage: React.FC = () => (
   <div className="sevali-page">
-    <PageHero
-      label="Environmental Balance Devices"
-      title="Passive environmental support for cleaner soil, water, air, and operations."
-      subtitle="Sevali applies Environmental Balance Device technology across Oil & Gas, agriculture, wastewater, industrial, municipal, and fuel-site environments where conventional treatment can be too disruptive, too maintenance-heavy, or too narrow."
-      backgroundImageUrl="/miami-ebd-ground-placement.jpg"
+    <PageHero title="Environmental Balance Devices" subtitle="Evaluate EBD for soil, water, sludge and odor challenges. A site trial starts with a baseline and agreed measurements." image="/miami-ebd-ground-placement.jpg"
     >
       <div className="flex flex-wrap gap-3">
         <Link to="/contact" className="sevali-button sevali-button-amber">

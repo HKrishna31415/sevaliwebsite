@@ -26,11 +26,7 @@ const timeline = [
 
 const HistoryPage: React.FC = () => (
   <div className="sevali-page">
-    <PageHero
-      label="History"
-      title="A focused recovery story becoming a broader environmental technology platform."
-      subtitle="The company’s next chapter connects practical fuel recovery with EBD, soil, water, emissions, optimization, efficiency, and safety systems."
-      backgroundImageUrl="/MEpilotprojectsevali.jpg"
+    <PageHero title="Company history" subtitle="From vapor recovery to multi-sector environmental projects."
     />
     <section className="sevali-section">
       <div className="sevali-container">

@@ -67,10 +67,8 @@ const specificationSteps = [
 const FireSafetyPage: React.FC = () => (
   <div className="sevali-page">
     <PageHero
-      label="Fire Safety"
-      title="Stabiterm cable protection for critical fuel-site and industrial infrastructure."
-      subtitle="Fire safety sits beside EBD, VRU, and OWS as a separate protection layer. Sevali helps operators specify intumescent cable mesh, coatings, and sealants for routes where flame spread can create operational shutdown and life-safety risk."
-      backgroundImageUrl={fireSafetySolution?.image}
+      title="Fire protection for cable routes"
+      subtitle="Protect critical power and control circuits in industrial facilities."
     >
       <div className="flex flex-wrap gap-3">
         <Link to="/contact" className="sevali-button sevali-button-amber">
