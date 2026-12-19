@@ -1,6 +1,7 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 import {industryGroups} from '../data/siteContent';
+import EcoLineFilm from './EcoLineFilm';
 
 const Player = React.lazy(() => import('./ProcessPlayer'));
 function Animation({type}:{type:'ows'|'vru'}){
@@ -33,7 +34,7 @@ export function Separation(){
     <Animation type="ows"/>
     <div><h2>Oil-water separation</h2>
       <p>EcoLine separates oil from runoff in new or existing tanks. See the flow path and cartridge design in the demonstration.</p>
-      <a href="https://www.youtube.com/watch?v=TpI-Rg6qAXo" className="cta">Watch EcoLine on YouTube</a>
+      <EcoLineFilm/>
     </div>
   </section>
 }

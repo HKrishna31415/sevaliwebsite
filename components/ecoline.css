@@ -1,0 +1,24 @@
+body:has(.eco-film[open]){overflow:hidden}
+.eco-film{width:min(1150px,96%);max-height:94dvh;margin:auto;padding:16px 26px 22px;background:white;color:#103833;border:none;border-radius:6px}
+.eco-film::backdrop{background:#052523b8}
+.eco-head,.eco-scenes{display:flex;align-items:center;justify-content:space-between}
+.eco-head{border-bottom:1px solid #c7dad4;font-size:20px}
+.eco-film button{min-height:44px;min-width:44px;display:grid;place-items:center}
+.eco-film button:hover{background:#eff6f3}
+.eco-body{display:grid;grid-template-columns:2.5fr 1fr;align-items:center;gap:2%;margin-top:12px}
+.eco-body svg{width:100%;max-height:58dvh}
+.eco-body text{fill:#103833;font:500 23px Arial;text-anchor:middle}
+.eco-caption p{font-size:17px;color:#445c58}
+.eco-film time{font:14px monospace}
+.eco-scenes{flex-wrap:wrap;gap:3px}
+.eco-scenes button{font-size:15px;border-bottom:3px solid transparent;padding-inline:8px}
+.eco-scenes [aria-current]{border-color:#0e745e;color:#0e745e;font-weight:600}
+@media(max-width:850px){
+  .eco-film{padding:8px 12px}
+  .eco-body{display:block}
+  .eco-caption{min-height:135px;padding:12px 8px 0}
+  .eco-caption p{font-size:15px;margin:10px 0}
+  .eco-scenes{justify-content:center}
+  .eco-scenes button{font-size:13px;padding-inline:5px}
+  .eco-film time{font-size:12px}
+}

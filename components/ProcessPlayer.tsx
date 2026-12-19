@@ -3,6 +3,7 @@ import {useMotionValue,useReducedMotion} from 'framer-motion';
 import {FiPause,FiPlay,FiRotateCcw,FiZoomIn,FiZoomOut} from 'react-icons/fi';
 import {Link} from 'react-router-dom';
 import SeparatorDiagram from './SeparatorDiagram';
+import EcoLineFilm from './EcoLineFilm';
 import StageThreeDiagram from './StageThreeDiagram';
 import './process.css';
 
@@ -92,7 +93,7 @@ export default function ProcessPlayer({standalone=false,inline}:{standalone?:boo
           <h2>{title}</h2><p>{description}</p>
         </div>
         {vru?<Link className="cta" to={standalone?'/roi-calculator':'/how-it-works'}>{standalone?'Estimate recovery':'Explore VRU'}</Link>:
-          <a className="cta" href="https://www.youtube.com/watch?v=TpI-Rg6qAXo">Watch EcoLine video</a>}
+          <EcoLineFilm/>}
       </div>}
     </div>
   </section>
