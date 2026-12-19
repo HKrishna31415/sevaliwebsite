@@ -277,3 +277,26 @@ figcaption{font:14px monospace;margin-top:12px}
  .sevali-section{padding-block:40px}
 }
 @media(max-width:360px){.band h1{font-size:33px}.mast{gap:4px}.mast .cta{padding:10px}}
+.home-glass{padding-block:22px;grid-template-columns:minmax(0,1fr)}
+.home-glass:before{background:linear-gradient(90deg,#00231e66,transparent 78%)}
+.lens-copy{position:relative;isolation:isolate;width:min(660px,100%);min-height:660px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 10px}
+.lens-copy:before{content:"";position:absolute;inset:5%;border-radius:48% 52% 46% 54%;border:2px solid #fff2bfbc;background:#033c35c9;backdrop-filter:blur(6px);z-index:-2}
+.lens-copy:has(canvas[data-ready]):before{display:none}
+.lens-copy canvas{mix-blend-mode:normal}
+.lens-copy h1{font-size:51px;max-width:490px}
+.lens-copy h1 em{font-size:44px;white-space:nowrap}
+.lens-copy p{font-size:18px;max-width:420px;margin:18px auto 24px}
+.lens-copy a+a{margin:16px 0 0}
+@media(max-width:760px){
+ .home-glass{padding:10px 0 48px}
+ .lens-copy{margin:auto;min-height:580px;padding-inline:14%}
+ .lens-copy h1{font-size:36px}
+ .lens-copy h1 em{font-size:inherit;white-space:normal}
+ .lens-copy p{font-size:16px;line-height:1.38}
+ .landscape.home-glass button{bottom:10px;right:12px}
+}
+@media(max-width:440px){
+ .lens-copy h1{font-size:30px}
+ .lens-copy p{font-size:15px}
+}
+@media(max-width:365px){.lens-copy h1{font-size:26px}}
