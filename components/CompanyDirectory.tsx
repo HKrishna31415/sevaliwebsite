@@ -4,37 +4,37 @@ import { Link } from 'react-router-dom';
 const companies = [
   {
     id: 'freytech', name: 'Freytech', url: 'https://freytech.com/',
-    width: 2305, height: 270, topic: 'Water treatment and remediation',
-    description: 'Freytech supplies oil-water separators and spill control valves. Its Environmental Balance Device (EBD) applications include wastewater treatment, oil pipelines, storage tanks and wells.',
+    width: 2305, height: 270, role: 'Technology partner',
+    description: 'Sevali Energy provides Freytech technology for oil-water separation, spill control and environmental remediation. Applications for Freytech’s Environmental Balance Devices (EBD) include wastewater treatment, pipelines and storage tanks.',
     related: 'EBD applications', route: '/environmental-balance',
   },
   {
     id: 'petro-q', name: 'PETRO-Q', url: 'https://petro-q.com/',
-    width: 270, height: 54, topic: 'Industrial equipment and services',
-    description: 'PETRO-Q supplies engineered equipment for energy, construction and infrastructure projects in Qatar. Its product range covers piping, valves, rotating machinery and instrumentation, with local testing and maintenance services.',
+    width: 270, height: 54, role: 'Regional partner in Qatar',
+    description: 'PETRO-Q represents Sevali Energy in Qatar. Its local team supplies equipment for energy, construction and infrastructure projects and provides testing and maintenance services.',
     related: 'Industrial applications', route: '/industries',
   },
   {
     id: 'ecotrust', name: 'EcoTrust for Technology Solutions', url: 'https://ecotrust-ts.com/',
-    width: 512, height: 268, topic: 'Resource efficiency',
-    description: 'EcoTrust maps energy use, assesses water consumption and studies options for reducing carbon emissions. Its circular economy work examines where facilities can reuse materials and recover resources.',
+    width: 512, height: 268, role: 'Regional partner in Egypt',
+    description: 'EcoTrust represents Sevali Energy in Egypt. Its team assesses energy and water use, identifies opportunities to reduce emissions and helps facilities reuse materials and recover resources.',
     related: 'Environmental consulting', route: '/solutions#consulting',
   },
 ];
 
 export function CompanyLogos() {
-  return <nav aria-label="Technology providers" className="grid grid-cols-3 items-center gap-4 border-b border-gray-200 px-[6%] py-3 md:gap-12">
+  return <nav aria-label="Partners & Distributors" className="grid grid-cols-2 items-center gap-x-5 border-b border-gray-200 px-[6%] pt-3 pb-14 sm:grid-cols-3 sm:pb-3 md:gap-x-12">
     {companies.map(company => <Link key={company.id} to={'/resources#' + company.id}
-      className="flex h-14 items-center justify-center md:h-20">
+      className="flex h-20 items-center justify-center first:col-span-2 first:h-14 sm:first:col-span-1 sm:first:h-20 md:h-28 md:first:h-28">
       <img src={'/' + company.id + '.png'} alt={company.name} width={company.width} height={company.height}
-        className="h-full w-full max-w-[220px] object-contain"/>
+        className="h-full w-full max-w-[270px] object-contain"/>
     </Link>)}
   </nav>;
 }
 
 export default function CompanyDirectory({ detailed = false }: { detailed?: boolean }) {
   return <section className="band" id="companies">
-    <h2>Technology providers</h2>
+    <h2>Partners &amp; Distributors</h2>
     <div className="mt-8 grid gap-8 lg:grid-cols-3">
       {companies.map(company => <div key={company.id} id={company.id} className="flex flex-col border-t border-gray-200 pt-4">
         <a className="flex h-24 items-center justify-center focus-visible:outline-2"
@@ -50,7 +50,7 @@ export default function CompanyDirectory({ detailed = false }: { detailed?: bool
             <Link className="py-3" to={company.route}>{company.related}</Link>
           </div>
         </> : <Link className="block py-3 text-center underline underline-offset-4"
-          to={'/resources#' + company.id}>{company.topic}</Link>}
+          to={'/resources#' + company.id}>{company.role}</Link>}
       </div>)}
     </div>
   </section>;
