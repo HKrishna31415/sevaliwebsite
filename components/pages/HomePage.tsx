@@ -1,5 +1,6 @@
 import React from 'react';
 import Hero from '../Hero';
+import CompanyDirectory from '../CompanyDirectory';
 import {Link} from 'react-router-dom';
 import {pillars,Proof,Sectors,Separation} from '../Portfolio';
 
@@ -18,5 +19,6 @@ export default function HomePage(){
       <figure><img width="600" height="420" loading="lazy" src="/miami-ebd-soil-placement.jpg" alt="Technician placing a device into soil"/><figcaption>Miami / EBD soil placement</figcaption></figure>
     </section>
     <Sectors/><Separation/><Proof/>
+    <CompanyDirectory/>
   </>;
 }

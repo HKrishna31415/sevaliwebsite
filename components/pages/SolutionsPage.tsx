@@ -19,7 +19,7 @@ export default function SolutionsPage(){
     <Directory items={[
       ...pillars.map(([name,description,,to,id])=>[name,description,to,id==='vapor-recovery'?'optimization':id]),
       ['Fire safety','Protect industrial cable systems with Stabiterm.','/fire-safety','fire-safety'],
-      ['Environmental consulting','Assess emissions, carbon management and opportunities to improve fuel economy.','/contact']
+      ['Environmental consulting','Assess emissions, carbon management and opportunities to improve fuel economy.','/contact','consulting']
     ]}/>
   </>;
 }
