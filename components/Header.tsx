@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {Link, NavLink} from 'react-router-dom';
 import {FiMenu,FiX} from 'react-icons/fi';
 import {primaryNav} from '../data/siteContent';
-import WhatsAppLink from './WhatsAppLink';
 
 export default function Header(){
   const [open,setOpen]=useState(false);
@@ -12,10 +11,7 @@ export default function Header(){
       {primaryNav.filter(item=>!['/','/contact','/fire-safety','/how-it-works'].includes(item.to)).map(item=>
         <NavLink key={item.to} to={item.to}>{item.title}</NavLink>)}
     </nav>
-    <div className="mast-actions">
-      <WhatsAppLink compact/>
-      <Link className="cta" to="/contact">Consultation</Link>
-    </div>
+    <Link className="cta" to="/contact">Consultation</Link>
     <button aria-controls="navigation" aria-expanded={open} aria-label="Menu" onClick={()=>setOpen(!open)}>{open?<FiX/>:<FiMenu/>}</button>
   </header>
 }

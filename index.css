@@ -202,10 +202,17 @@ a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
 .mast,.footlinks,.pillars,.pair{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .mast{position:sticky;top:0;background:white;padding:8px 6%;font-size:15px;font-weight:500;z-index:40}
 .mast img{height:64px;object-fit:contain}
-.mast-actions{display:flex;align-items:center;gap:10px}
-.whatsapp-icon{display:grid;place-items:center;background:#08794c;color:white;border-radius:50%;width:44px;height:44px}
+.whatsapp-icon{
+  position:fixed;z-index:30;
+  right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  display:grid;place-items:center;width:54px;height:54px;
+  background:#08794c;color:white;border:2px solid white;border-radius:50%;
+  box-shadow:0 3px 12px #00251d33;
+}
+.whatsapp-icon svg{width:29px;height:29px}
+.whatsapp-icon:focus-visible{outline:3px solid #d99915;outline-offset:3px}
 .whatsapp-icon:hover{color:white;background:#105640}
-@media(max-width:960px){.mast-actions{margin-inline-start:auto;gap:6px}}
 @media(max-width:390px){
  header.mast{padding-inline:8px;gap:4px}
  .mast img{width:54px}
@@ -236,7 +243,7 @@ a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
 .landscape h1{font-size:76px}
 .landscape p{max-width:510px;font-size:20px;margin:24px 0 34px}
 .landscape a+a{margin-left:24px}
-.landscape button{position:absolute;bottom:18px;right:6%;border:1px solid #ffffff90;border-radius:50%;background:#00282099}
+.landscape button{position:absolute;bottom:18px;right:max(6%,calc(84px + env(safe-area-inset-right)));border:1px solid #ffffff90;border-radius:50%;background:#00282099}
 .landscape em{font-family:Georgia,serif;color:var(--gold);font-weight:400}
 .pair,.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
 .pair img{aspect-ratio:1.45;width:100%;object-fit:cover}
@@ -248,7 +255,7 @@ figcaption{font:14px monospace;margin-top:12px}
 .directory h2{margin-bottom:36px}
 .directory .pair{border-top:1px solid #b7c7bf;padding:24px 0;grid-template-columns:2fr 3fr}
 .directory p{margin:0}
-.footlinks{padding:32px 6%;flex-wrap:wrap;border-top:1px solid #ffffff35;justify-content:start;font-size:15px}
+.footlinks{padding:32px max(6%,calc(84px + env(safe-area-inset-right))) 32px 6%;flex-wrap:wrap;border-top:1px solid #ffffff35;justify-content:start;font-size:15px}
 .select-wrap{position:relative}
 .select-wrap select{appearance:none;padding-inline-end:44px;text-overflow:ellipsis}
 .select-wrap:after{content:"";position:absolute;inset-inline-end:16px;bottom:22px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
@@ -302,7 +309,7 @@ figcaption{font:14px monospace;margin-top:12px}
  .lens-copy h1{font-size:36px}
  .lens-copy h1 em{font-size:inherit;white-space:normal}
  .lens-copy p{font-size:16px;line-height:1.38}
- .landscape.home-glass button{bottom:10px;right:12px}
+ .landscape.home-glass button{bottom:10px}
 }
 @media(max-width:440px){
  .lens-copy h1{font-size:30px}
