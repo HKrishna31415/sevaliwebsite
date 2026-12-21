@@ -18,7 +18,7 @@ export const contactInfo = {
   address: 'Gazanfar Musabeyov 23, Baku, Azerbaijan',
   office: '+994 12 560 28 25',
   mobile: '+994 55 820 89 81',
-  legacyMobile: '+994 55 320 42 81',
+  whatsapp: '+994 55 320 42 81',
   email: 'yalchin@sevalienergy.com',
   website: 'www.sevalienergy.com',
 };

@@ -202,6 +202,15 @@ a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
 .mast,.footlinks,.pillars,.pair{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .mast{position:sticky;top:0;background:white;padding:8px 6%;font-size:15px;font-weight:500;z-index:40}
 .mast img{height:64px;object-fit:contain}
+.mast-actions{display:flex;align-items:center;gap:10px}
+.whatsapp-icon{display:grid;place-items:center;background:#08794c;color:white;border-radius:50%;width:44px;height:44px}
+.whatsapp-icon:hover{color:white;background:#105640}
+@media(max-width:960px){.mast-actions{margin-inline-start:auto;gap:6px}}
+@media(max-width:390px){
+ header.mast{padding-inline:8px;gap:4px}
+ .mast img{width:54px}
+ header.mast .cta{padding-inline:10px;font-size:14px}
+}
 .mast nav{display:flex;gap:28px}
 .mast .active,.directory a,.pillars a{text-decoration:underline;text-underline-offset:5px}
 .mast button,.landscape button{width:44px;height:44px;display:grid;place-items:center;font-size:22px}

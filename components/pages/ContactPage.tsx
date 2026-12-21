@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PageHero from '../PageHero';
+import WhatsAppLink from '../WhatsAppLink';
 import { contactInfo, solutionGroups } from '../../data/siteContent';
 
 const ContactPage: React.FC = () => {
@@ -53,6 +54,7 @@ const ContactPage: React.FC = () => {
                 <dd className="mt-1 font-extrabold text-gray-950">{contactInfo.address}</dd>
               </div>
             </dl>
+            <div className="mt-5 border-t pt-3"><WhatsAppLink/></div>
           </div>
           <div className="rounded-xl bg-[#111827] p-6 text-white">
             <p className="font-extrabold text-amber-300">What to prepare</p>
