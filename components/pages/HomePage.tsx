@@ -1,12 +1,13 @@
 import React from 'react';
 import Hero from '../Hero';
-import CompanyDirectory from '../CompanyDirectory';
+import CompanyDirectory, {CompanyLogos} from '../CompanyDirectory';
 import {Link} from 'react-router-dom';
 import {pillars,Proof,Sectors,Separation} from '../Portfolio';
 
 export default function HomePage(){
   return <>
     <Hero/>
+    <CompanyLogos/>
     <section className="band pillars">
       {pillars.map(([title,summary,label,to])=><div key={title}>
         <h3>{title}</h3><p>{summary}</p><Link to={to}>{label}</Link>

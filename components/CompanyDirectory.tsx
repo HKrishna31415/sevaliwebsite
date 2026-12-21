@@ -22,6 +22,16 @@ const companies = [
   },
 ];
 
+export function CompanyLogos() {
+  return <nav aria-label="Technology providers" className="grid grid-cols-3 items-center gap-4 border-b border-gray-200 px-[6%] py-3 md:gap-12">
+    {companies.map(company => <Link key={company.id} to={'/resources#' + company.id}
+      className="flex h-14 items-center justify-center md:h-20">
+      <img src={'/' + company.id + '.png'} alt={company.name} width={company.width} height={company.height}
+        className="h-full w-full max-w-[220px] object-contain"/>
+    </Link>)}
+  </nav>;
+}
+
 export default function CompanyDirectory({ detailed = false }: { detailed?: boolean }) {
   return <section className="band" id="companies">
     <h2>Technology providers</h2>
