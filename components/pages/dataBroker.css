@@ -1,36 +1,148 @@
-.broker{width:min(1120px,90%);margin:auto;padding:48px 0 72px}
-.broker h1{font-size:48px;font-weight:500;line-height:1.1}
-.broker h2{font-size:25px;font-weight:500}
-.broker h3{font-size:21px;font-weight:500}
-.broker>p,.broker-row p{color:#445c58;line-height:1.65;max-width:70ch}
-.broker>p{margin-top:14px;font-size:18px}
-.broker nav{display:flex;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid #c7d9d0;margin:24px 0 28px}
-.broker nav a{padding:12px 0;border-bottom:3px solid transparent}
-.broker nav .active{color:#09654e;border-color:currentColor;font-weight:600}
-.broker-tool{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid #c7d9d0;border-radius:6px;overflow:hidden}
-.broker-tool form,.broker-output{padding:32px;min-width:0}
-.broker label{display:block;margin:18px 0 6px;font-weight:500}
-.broker input,.broker select{width:100%;height:48px;padding:0 14px;border:1px solid #9cb4ac;border-radius:4px;background:white}
-.broker select{appearance:none;padding-inline-end:44px}
-.broker :focus-visible{outline:3px solid #b57b08;outline-offset:2px}
-.broker [role=alert]{color:#a32618}
-.broker-output{background:#103833;color:white;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.broker-output strong{display:block;font-size:44px;color:#ffda70;font-weight:500}
-.broker-output b{font-size:21px}
-.broker-scale{height:7px;border-radius:4px;margin:38px 8px 16px;background:#78d3b9;position:relative}
-.broker-scale i{position:absolute;top:50%;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;background:#ffda70;border:3px solid #103833}
-.broker-note{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff50;color:#d7ebe3}
-.broker .broker-source{font-size:15px;max-width:90ch;margin-top:24px}
-.broker-source a,.broker-row a{text-decoration:underline;text-underline-offset:4px}
-.broker-row{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-bottom:1px solid #c7d9d0;padding:26px 0}
-@media(max-width:820px){
-  .broker{padding-top:26px}
-  .broker h1{font-size:34px}
-  .broker nav{gap:0 16px;font-size:15px;margin:16px 0}
-  .broker-tool,.broker-row{grid-template-columns:minmax(0,1fr)}
-  .broker-row{gap:8px}
-  .broker-tool form,.broker-output{padding:18px}
-  .broker h2{font-size:21px}
-  .broker-output strong{font-size:33px}
-  .broker-output b{font-size:17px}
+.broker {
+  --line: #d4dfdb;
+  --muted: #48625b;
+  --accent: #096750;
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: 38px 0 72px;
+  font-variant-numeric: tabular-nums;
+}
+.broker h1 { font-size: 42px; line-height: 1.12; font-weight: 500; }
+.broker h2 { font-size: 24px; line-height: 1.22; font-weight: 500; }
+.broker h3 { font-size: 19px; font-weight: 600; }
+.broker p { color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+.broker header p { font-size: 18px; }
+.broker nav {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+  margin: 20px 0 32px;
+}
+.broker nav a { padding: 12px 0; border-bottom: 3px solid transparent; color: var(--muted); }
+.broker nav .active { color: var(--accent); border-color: currentColor; }
+.broker :focus-visible { outline: 3px solid #bb7900; outline-offset: 3px; }
+.broker a:not(.cta,.broker nav a) { text-decoration: underline; text-underline-offset: 4px; }
+.broker select {
+  appearance: none;
+  background: #f1f6f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23103833' fill='none' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 14px center;
+  padding-inline: 14px 40px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.broker select:dir(rtl) { background-position: left 14px center; }
+.broker select:disabled { opacity: .6; cursor: default; }
+.broker nav select { display: none; }
+.db-tool, .db-guide { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: start; }
+.db-tool form, .db-guide section { min-width: 0; }
+.db-heading, .db-heading button, .db-next { display: flex; align-items: center; gap: 8px; }
+.db-heading { justify-content: space-between; }
+.db-heading button { color: var(--accent); min-height: 44px; padding: 0 6px; font-size: 15px; }
+.db-heading button:hover { text-decoration: underline; }
+.db-tool label, .db-types legend { display: block; font-weight: 600; margin: 0 0 9px; }
+.db-types { margin-top: 14px; }
+.db-types>div { display: grid; gap: 8px; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.db-types button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 76px;
+  gap: 6px;
+  border: 1px solid #b2c5be;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.db-types svg { font-size: 22px; }
+.db-types button:hover { background: #eff6f3; }
+.db-types button[aria-pressed=true] { background: #e1f4ec; color: #055743; box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); font-weight: 600; }
+.db-tool label { margin-top: 24px; }
+.db-tool label span { color: var(--muted); font-weight: 400; }
+.db-entry { display: flex; align-items: center; border: 1px solid #8fa8a0; border-radius: 5px; }
+.db-entry:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.db-entry:has([aria-invalid=true]) { border-color: #ad3726; }
+.db-entry input { flex: 1; min-width: 0; padding: 0 14px; height: 50px; font-size: 19px; font-weight: 500; background: transparent; outline: none; }
+.db-entry input::placeholder { font-size: 16px; color: #62756f; font-weight: 400; }
+.db-entry span { padding-inline: 14px; color: var(--muted); }
+.db-entry span:first-child { padding-inline-end: 0; }
+.db-entry select { height: 50px; border-inline-start: 1px solid var(--line); border-radius: 4px; }
+.db-tool form p, .db-tool [role=alert] { font-size: 14px; }
+.db-tool [role=alert] { color: #a4311d; }
+.db-summary { display: none; }
+.db-result { background: #103833; color: white; border-radius: 8px; padding: 34px 36px; min-width: 0; overflow-wrap: anywhere; scroll-margin-block: 88px 16px; }
+.db-result h2 { font-size: 18px; }
+.db-result output { display: block; color: #ffda70; font-size: 48px; font-weight: 500; line-height: 1.15; margin-top: 10px; }
+.db-result p { color: #dcece6; }
+.db-result figure { display: grid; grid-template-columns: 82px minmax(14px,1fr) minmax(74px,auto); column-gap: 12px; border-block: 1px solid #ffffff38; padding: 22px 0 16px; margin: 24px 0 18px; }
+.db-result figcaption { grid-column: 1 / -1; font: inherit; margin: 0 0 12px; }
+.db-bar { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font-size: 15px; min-height: 36px; }
+.db-bar b { text-align: end; font-weight: 500; }
+.db-bar div { height: 10px; background: #ffffff15; }
+.db-bar i { display: block; height: 100%; background: #84d8c2; }
+.db-bar:nth-of-type(2) i { background: #ffda70; }
+.db-bar:nth-of-type(4) i { background: white; }
+.db-result .db-difference { color: #ffda70; margin-bottom: 14px; }
+.db-result .db-evidence { font-size: 15px; }
+.db-result a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
+.broker details { margin-top: 30px; border-block: 1px solid var(--line); }
+.broker summary { cursor: pointer; font-weight: 500; padding: 16px 0; }
+.broker details p { max-width: 78ch; margin: 0 0 16px; }
+.db-next { margin-top: 24px; flex-wrap: wrap; gap: 12px 24px; }
+.db-next a, .db-rate a { display: inline-flex; min-height: 44px; align-items: center; }
+.db-guide { grid-template-columns: 1.65fr 1fr; }
+.db-guide label { display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--muted); }
+.db-guide b { display: block; margin-bottom: 6px; font-size: 18px; font-weight: 500; color: var(--sevali-ink); }
+.db-guide input { flex: none; width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent); }
+.db-guide aside { background: #eff5f1; padding: 28px; border-radius: 6px; overflow-wrap: anywhere; }
+.db-guide .cta { margin-top: 20px; }
+.db-rate { display: grid; grid-template-columns: 2fr 1fr 1.6fr auto; align-items: center; gap: 10px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.db-rate span, .db-rate p { color: var(--muted); font-size: 15px; margin: 0; }
+.db-rate b { display: block; font-weight: 500; }
+@media (max-width: 1000px) {
+  .db-tool { gap: 3%; }
+  .db-result { padding: 24px; }
+  .db-types>div { gap: 4px; }
+}
+@media (max-width: 850px) {
+  .broker { max-width: 660px; padding-top: 24px; }
+  .broker h1 { font-size: 34px; }
+  .broker header p { font-size: 16px; }
+  .broker nav { margin: 18px 0; gap: 18px; }
+  .db-tool, .db-guide { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .db-entry, .db-entry input, .db-entry select { scroll-margin-block: 96px 110px; }
+  .db-summary {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    padding: 16px 70px calc(16px + env(safe-area-inset-bottom)) 0;
+    background: white;
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .db-jump { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; gap: 2px 6px; padding: 8px 12px; border-radius: 5px; background: #103833; color: white; font-weight: 500; font-size: 15px; }
+  .db-jump span { display: flex; align-items: center; gap: 6px; color: #ffda70; overflow-wrap: anywhere; }
+  .db-jump svg { flex: none; }
+  .db-result output { font-size: 38px; }
+  .db-rate { grid-template-columns: 1fr 1.4fr; }
+  .db-rate a { grid-area: 1 / 2; justify-self: end; }
+  .db-rate>div:first-child { grid-column: 1 / -1; grid-row: 1; padding-inline-end: 80px; }
+}
+@media (max-width: 680px) {
+  .broker nav a { display: none; }
+  .broker nav { border: 0; }
+  .broker nav select { display: block; width: 100%; border: 1px solid #adbbb7; border-radius: 5px; font-weight: 500; }
+  .broker h2 { font-size: 21px; }
+  .db-types button { font-size: 13px; min-height: 64px; }
+  .db-entry span { font-size: 14px; padding-inline: 9px; }
+  .db-entry input { padding-inline: 9px; font-size: 16px; }
+  .db-entry select { font-size: 14px; padding-inline-start: 8px; }
+  .db-result { padding: 20px; }
+  .db-result figure { grid-template-columns: 70px minmax(14px,1fr) minmax(62px,auto); column-gap: 8px; }
+  .db-bar { font-size: 14px; }
+  .db-result a { margin-inline-end: 48px; }
+  .db-next { padding-inline-end: 50px; }
+}
+.db-result .db-large-amount { font-size: 24px; }
+@media (max-width: 365px) {
+  .db-types button { font-size: 12px; }
+  .db-entry:has(#offer) { flex-wrap: wrap; }
+  .db-entry:has(#offer) select { width: 100%; border-top: 1px solid var(--line); }
 }
