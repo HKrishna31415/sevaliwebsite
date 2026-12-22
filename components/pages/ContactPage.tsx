@@ -114,6 +114,7 @@ const ContactPage: React.FC = () => {
                 <option key={solution.slug}>{solution.title}</option>
               ))}
               <option>Carbon management consulting</option>
+              <option>AI data brokering</option>
             </select></div>
           </div>
 

@@ -420,6 +420,12 @@ export const projects = [
 
 export const resources = [
   {
+    title: 'AI Data Brokering',
+    description: 'Estimate licensing value, compare a data offer or prepare a sourcing brief for an AI project.',
+    to: '/ai-data-brokering',
+    icon: FaChartLine,
+  },
+  {
     title: 'VRU ROI Calculator',
     description: 'Estimate the value of recovered vapor for a fuel site based on volume, fuel price, and unit investment.',
     to: '/roi-calculator',

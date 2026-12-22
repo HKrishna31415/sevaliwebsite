@@ -73,6 +73,11 @@ export const router = createBrowserRouter([
         element: <HistoryPage />,
       },
       {
+        path: 'ai-data-brokering',
+        lazy: async () => ({ Component: (await import('./components/pages/DataBrokerPage')).default }),
+        children: ['sell','buy','rates','rights'].map(path => ({ path, element: null })),
+      },
+      {
         path: 'roi-calculator',
         element: <RoiCalculatorPage />,
       },

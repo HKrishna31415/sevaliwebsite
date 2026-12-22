@@ -17,6 +17,7 @@ export default function SolutionsPage(){
     </section>
     <ProcessPlayer/>
     <Directory items={[
+      ['AI data brokering','Explore licensing opportunities for industrial records, inspection images and field footage.','/ai-data-brokering'],
       ...pillars.map(([name,description,,to,id])=>[name,description,to,id==='vapor-recovery'?'optimization':id]),
       ['Fire safety','Protect industrial cable systems with Stabiterm.','/fire-safety','fire-safety'],
       ['Environmental consulting','Assess emissions, carbon management and opportunities to improve fuel economy.','/contact','consulting']

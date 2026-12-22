@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/ai-data-brokering/:path*", "destination": "/index.html" },
     {
       "source": "/:page(about|solutions|environmental-balance|fire-safety|industries|resources|how-it-works|projects|maintenance|faq|contact|history|roi-calculator|news)",
       "destination": "/index.html"
