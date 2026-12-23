@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { contactInfo } from '../../data/siteContent';
 import DataEstimate, { useEstimates } from './DataEstimate';
+import GuidedValuation, { useValuation } from './GuidedValuation';
 import { markets, marketLink, root, usd } from './brokerMarkets';
 import './dataBroker.css';
 
 const pages = {
-  '': 'Calculator', rates: 'Market rates', sell: 'License data', buy: 'Source data', rights: 'Rights checklist',
+  '': 'Guided valuation', quick: 'Quick estimate', rates: 'Market rates', sell: 'License data', buy: 'Source data', rights: 'Rights checklist',
 };
 
 const guides = {
@@ -37,11 +38,11 @@ const briefs = {
 function RateTable() {
   return <>
     <h2>Rates per unit in USD</h2>
-    <p>Compare prices for the same unit. Speech figures come from completed sales. The other figures are offers, not final payments.</p>
+    <p>Check who received the payment. Asking prices and offers are not sales. Creator payments cover production work, not a license.</p>
     <div className="db-rates">
       {markets.map(m => <section className="db-rate" key={m.unit}>
         <div><h3>{m.name === 'Records' ? 'Company records' : m.name}</h3>
-          <p>Per {m.rateUnit} ({m.count} {m.sales ? 'sales' : 'offers'})</p></div>
+          <p>Per {m.rateUnit} ({m.count} {m.basis})</p></div>
         <div><span>Median</span><b>{usd(m.mid)}</b></div>
         <div><span>Middle 50%</span><b>{usd(m.low)} to {usd(m.high)}</b></div>
         <Link to={marketLink(m)} aria-label={'Estimate value for ' + m.name}>Use rate</Link>
@@ -77,25 +78,29 @@ function Guide({ page, checked, toggle }: {
 export default function DataBrokerPage() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const page = pathname.replace(/\/$/, '').split('/').pop();
+  const page = pathname.replace(/\/$/, '').slice(root.length + 1);
   const guide = page === 'sell' || page === 'buy' || page === 'rights' ? page : null;
   const [params, setParams] = useSearchParams();
   const [lastKind, setLastKind] = useState(0);
   const [checked, setChecked] = useState<string[]>([]);
   const estimates = useEstimates();
-  const calculator = !guide && page !== 'rates';
+  const valuation = useValuation();
+  const calculator = page === 'quick';
   const kind = Math.max(0, markets.findIndex(m => m.unit === params.get('unit')));
   useEffect(() => {
     if (calculator) setLastKind(kind);
   }, [calculator, kind]);
 
-  const destination = (key:string) => key ? root + '/' + key : marketLink(markets[calculator ? kind : lastKind]);
+  if (!page && params.has('unit')) return <Navigate replace to={marketLink(markets[kind])}/>;
+  const destination = (key: string) => key === 'quick' ? marketLink(markets[calculator ? kind : lastKind]) :
+    key ? root + '/' + key : root;
   const description = guide ? {
     sell: 'Describe your collection, its quality and the rights you can offer a buyer.',
     buy: 'Define what you need for model training or testing before requesting a dataset.',
     rights: 'Identify open questions about ownership, privacy and access before sharing files.',
   }[guide] : page === 'rates' ? 'Explore the price benchmarks behind the calculator.' :
-    'Estimate a licensing price for your dataset and compare a buyer’s offer. No upload required.';
+    calculator ? 'Compare a buyer’s offer with published rates for your data type.' :
+    'Explore what your data could be worth for AI training and what you need to license it.';
 
   return <div className="broker">
     <header>
@@ -105,21 +110,22 @@ export default function DataBrokerPage() {
     <nav aria-label="AI data brokering">
       {Object.entries(pages).map(([key,title]) =>
         <NavLink key={key} end to={destination(key)}>{title}</NavLink>)}
-      <select aria-label="AI data brokering section" value={calculator ? '' : page}
+      <select aria-label="AI data brokering section" value={page}
         onChange={e => navigate(destination(e.target.value))}>
         {Object.entries(pages).map(([key,title]) => <option key={key} value={key}>{title}</option>)}
       </select>
     </nav>
     {guide ? <Guide page={guide} checked={checked} toggle={title => setChecked(list =>
       list.includes(title) ? list.filter(t => t !== title) : [...list, title])}/> : <>
-      {page === 'rates' ? <RateTable/> :
+      {!page ? <GuidedValuation state={valuation}/> : page === 'rates' ? <RateTable/> :
         <DataEstimate key={kind} kind={kind} estimates={estimates}
           choose={i => setParams({unit:markets[i].unit}, {replace:true})}/>}
       <details>
         <summary>How the estimates are calculated</summary>
-        <p>We multiply your quantity by three prices: the 25th percentile, the median and the 75th percentile. Half the recorded prices fall between the lower and upper figures. This is not a guaranteed sale range.</p>
-        <p>These benchmarks do not adjust for exclusivity, labeling, usage rights or data quality. Image prices cover general imagery, not just industrial inspections.</p>
-        <p>Source: <a href="https://aidata.broker/rates">AIData.Broker market rates</a>, 22 December 2026. Calculations stay in your browser.</p>
+        <p>Quick estimates multiply the quantity by the lower quartile, median and upper quartile of the published rates. The middle half of the observations falls between the quartiles. Actual deals can fall outside this range.</p>
+        <p>Guided valuations use your usable quantity. For a whole business archive, peak team size selects a group of comparable valuations instead of general offers. Individual engineering collections require a separate review.</p>
+        <p>Ownership, privacy and suitability checks can put a comparison on hold. Quality, geography and license terms inform the review, without automatic price premiums. These are Sevali comparisons, not appraisals or guaranteed sales.</p>
+        <p>Sources: AIData.Broker <a href="https://aidata.broker/rates">market rates</a> and <a href="https://aidata.broker/valuation-findings">company valuations</a>, 22 December 2026. Answers stay in this page until you reload or leave.</p>
       </details>
       <div className="db-next">
         <Link className="cta" to={root+'/sell'}>Prepare to license data</Link>

@@ -17,7 +17,13 @@ export function useEstimates() {
   return { drafts, update };
 }
 
-function Estimate({ market, count, offer }: { market: Market; count: number; offer: number | null }) {
+type Benchmark = {
+  low: number; mid: number; high: number; rateUnit: string; plural: string;
+};
+
+export function Estimate({ market, count, offer, title, evidence, source }: {
+  market: Benchmark; count: number; offer: number | null; title: string; evidence: string; source?: string;
+}) {
   const { low, mid, high, rateUnit, plural } = market;
   const price = count * mid;
   const amount = count === 1 ? rateUnit : plural;
@@ -31,9 +37,9 @@ function Estimate({ market, count, offer }: { market: Market; count: number; off
   const ceiling = Math.max(count * high, offer ?? 0);
 
   return <>
-    <h2>Estimated license value</h2>
+    <h2>{title}</h2>
     <output className={price >= 1e8 ? 'db-large-amount' : undefined}>{usd(price)}</output>
-    <p>{count.toLocaleString('en-US', { maximumFractionDigits: 4 })} {amount} × {usd(mid)} per {rateUnit}</p>
+    <p>{count === 1 ? 'Median per ' + rateUnit : count.toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' ' + amount + ' × ' + usd(mid) + ' per ' + rateUnit}</p>
     <figure>
       <figcaption>Price comparison (USD)</figcaption>
       {rows.map(({ label, value }) => <div className="db-bar" key={label}>
@@ -44,13 +50,14 @@ function Estimate({ market, count, offer }: { market: Market; count: number; off
     </figure>
     {offer !== null && <p className="db-difference">
       {gap === 0 ? 'Your offer matches the median.' : usd(Math.abs(gap)) + (gap < 0 ? ' below' : ' above') + ' the median.'}
-      {' '}That works out to {usd(offer / count)} per {rateUnit}.
+      {count !== 1 && ' That works out to ' + usd(offer / count) + ' per ' + rateUnit + '.'}
     </p>}
     <p className="db-evidence">
-      The middle half of {market.count} published {market.sales ? 'sales' : 'offers'} ranged from {usd(low)} to {usd(high)} per {rateUnit}.
-      {' '}This estimate is not a purchase offer.
+      {evidence} The middle half ranged from {usd(low)} to {usd(high)} per {rateUnit}.
+      {' '}This is not a purchase offer.
     </p>
-    <Link to={root + '/rates'}>View benchmark data</Link>
+    {source ? <a href={source} target="_blank" rel="noopener noreferrer">AIData.Broker benchmarks, 22 Dec 2026</a> :
+      <Link to={root + '/rates'}>View benchmark data</Link>}
   </>;
 }
 
@@ -159,8 +166,10 @@ export default function DataEstimate({ kind, choose, estimates }: {
       </div>
     </form>
     <section className="db-result" ref={result} tabIndex={-1} aria-label="Valuation" aria-live="polite">
-      {valid ? <Estimate market={market} count={count} offer={quote}/> :
-        <><h2>Estimated license value</h2><p>Enter the {duration ? 'duration in ' : 'number of '}{unit} to see a price range.</p></>}
+      {valid ? <Estimate market={market} count={count} offer={quote}
+        title={market.basis === 'creator payments' ? 'Creator payment comparison' : 'Market benchmark'}
+        evidence={'Based on ' + market.count + ' published ' + market.basis + '.'}/> :
+        <><h2>Market benchmark</h2><p>Enter the {duration ? 'duration in ' : 'number of '}{unit} to see a price range.</p></>}
     </section>
   </div>;
 }
